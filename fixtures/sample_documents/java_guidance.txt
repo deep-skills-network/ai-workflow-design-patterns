@@ -1,0 +1,2 @@
+OFFLINE / SIMULATED. Synthetic teaching content only.
+Evaluate Java instrumentation on representative services, record baselines, and retain rollback.

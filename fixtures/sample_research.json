@@ -1,0 +1,36 @@
+{
+  "label": "OFFLINE / SIMULATED — authored teaching fixtures",
+  "sources": {
+    "JAVA": [{
+      "uri": "fixture://java-guidance",
+      "title": "Synthetic Java instrumentation guidance",
+      "excerpt": "Treat adoption as a staged evaluation: establish baselines, test representative services, and preserve rollback.",
+      "locator": "paragraph 1",
+      "provenance": "Repository-authored synthetic fixture",
+      "source_kind": "fixture",
+      "metadata_only": false,
+      "version_or_date": "teaching-v1",
+      "supports": ["java_guidance"]
+    }],
+    "GITHUB": [{
+      "uri": "fixture://repository-metadata",
+      "title": "Synthetic repository metadata",
+      "excerpt": "Popularity and release activity are discovery signals, not evidence of enterprise fitness.",
+      "locator": "metadata note",
+      "provenance": "Repository-authored synthetic fixture",
+      "source_kind": "fixture",
+      "metadata_only": true,
+      "supports": ["project_activity"]
+    }],
+    "PERF": [{
+      "uri": "fixture://performance-limitation",
+      "title": "Synthetic performance limitation",
+      "excerpt": "Performance impact is workload- and configuration-specific; measure representative services rather than claiming a universal improvement.",
+      "locator": "paragraph 2",
+      "provenance": "Repository-authored synthetic fixture",
+      "source_kind": "fixture",
+      "metadata_only": false,
+      "supports": ["performance_claim"]
+    }]
+  }
+}

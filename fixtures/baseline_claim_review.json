@@ -1,0 +1,23 @@
+{
+  "label": "OFFLINE / SIMULATED — authored educational review",
+  "reviews": [
+    {
+      "claim_id": "C1",
+      "verdict": "supported",
+      "supporting_quote": "A shared telemetry convention can reduce inconsistent instrumentation across Java services.",
+      "reason": "The source directly describes the consistency benefit."
+    },
+    {
+      "claim_id": "C2",
+      "verdict": "supported",
+      "supporting_quote": "Begin with a representative pilot, record operational baselines, and retain a tested rollback path before expanding adoption.",
+      "reason": "The source directly recommends a bounded pilot, baselines, and rollback."
+    },
+    {
+      "claim_id": "C3",
+      "verdict": "unsupported",
+      "supporting_quote": null,
+      "reason": "The source contains no incident-resolution percentage or first-quarter outcome."
+    }
+  ]
+}

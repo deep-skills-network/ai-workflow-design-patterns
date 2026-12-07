@@ -1,0 +1,58 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+# Local runtime outputs and downloaded content
+.local/
+outputs/
+logs/
+artifacts/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+models/
+downloads/
+# Internal agent instructions and implementation planning
+/AGENTS.md
+/docs/implementation-plan.md
+/docs/internal/
+/plans/
+/.agents/
+/.codex/
+
+# Private working material
+.private/
+private/
+scratch/
+notes_private/
+.codex-local/
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

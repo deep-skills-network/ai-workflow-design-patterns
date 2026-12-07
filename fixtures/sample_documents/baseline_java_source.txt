@@ -1,0 +1,9 @@
+OFFLINE / SIMULATED — synthetic teaching source, not real OpenTelemetry guidance.
+
+Architecture review note: Java observability evaluation
+
+A shared telemetry convention can reduce inconsistent instrumentation across Java services.
+Begin with a representative pilot, record operational baselines, and retain a tested rollback path before expanding adoption.
+Evaluate compatibility, telemetry quality, operating effort, and workload-specific overhead during the pilot.
+
+This source does not provide a quantified improvement in incident-resolution time, cost, reliability, or application performance.

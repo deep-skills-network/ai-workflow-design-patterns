@@ -1,0 +1,25 @@
+{
+  "label": "OFFLINE / SIMULATED — authored model response fixture",
+  "response": {
+    "summary": "OpenTelemetry is a plausible foundation for standardizing telemetry across Java microservices, but adoption should be validated through a bounded pilot rather than treated as an automatic enterprise-wide rollout.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "A common telemetry approach can reduce instrumentation inconsistency across Java services."
+      },
+      {
+        "claim_id": "C2",
+        "text": "A representative pilot should establish baselines and preserve rollback before broader adoption."
+      },
+      {
+        "claim_id": "C3",
+        "text": "Adopting OpenTelemetry will reduce production incident resolution time by 40% in the first quarter."
+      }
+    ],
+    "recommendation": "Run a time-boxed pilot on representative services and use its measured results to make the adoption decision.",
+    "limitations": [
+      "The response was produced without retrieving or validating source evidence.",
+      "Actual outcomes depend on service architecture, instrumentation choices, operating practices, and team capability."
+    ]
+  }
+}
