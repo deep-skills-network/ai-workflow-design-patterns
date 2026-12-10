@@ -8,6 +8,8 @@ The teaching approach is architecture first, SDK second. Python owns authorizati
 
 The repository is self-contained: the README, source code, teaching data, exercises, and tests provide everything needed to follow the learning path without the companion presentation.
 
+> **Theory first:** Read the [AI workflow design patterns quick reference](docs/theory-quick-reference.md) before running the examples. It summarizes execution ownership, the five patterns, bounded autonomy, evidence, feedback loops, runtime controls, and pattern-selection questions in one place.
+
 For information about upcoming live courses, the mentor's professional background, or other enquiries, see the mentor's website and LinkedIn details in the **About the mentor** section at the end of this document.
 
 > **Important:** Offline sources and outputs are synthetic teaching material. They are designed to demonstrate architecture and failure handling and must not be interpreted as an OpenTelemetry adoption recommendation or as real research findings.
@@ -49,6 +51,8 @@ The repository is a modular monolith organized by responsibility: runnable lesso
 Read the [Code organization and maintainability guide](docs/code-organization.md) for folder-by-folder file maps, dependency and workflow diagrams, testing strategy, comment conventions, and a checklist for adding features without weakening module boundaries.
 
 If you are learning without an instructor, follow the [Self-paced study guide](docs/self-paced-study-guide.md). It provides a read–run–trace–verify sequence, checkpoints, safe experiments, and a capstone for every lesson.
+
+For a fast refresher before a demo or workshop, use the [Theory quick reference](docs/theory-quick-reference.md), then return to the course roadmap below.
 
 ## How to use this as a self-paced course
 
