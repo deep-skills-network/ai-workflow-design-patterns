@@ -4,7 +4,7 @@
 
 `deep_research/main.py` is the command-line boundary for a deterministic, offline end-to-end workflow. It selects a mode, configures a run ID, SQLite evidence/checkpoint store and local log, invokes workflow code, then renders status, claims, limitations and references. Modules beneath `deep_research/` separate decisions by responsibility.
 
-> **Current implementation boundary:** the CLI accepts mode flags, but integrated workflow execution is offline-only. With `--openai` or `--live`, it validates paid configuration and explicitly stops; it does not run the full paid/live workflow. Demos 00, 01, 02, and 06 contain paid SDK execution paths. This distinction is important when reading the commands.
+> **Current implementation boundary:** the integrated workflow runs only in `--offline` mode. Demos 00, 01, 02, and 06 implement paid `--openai` inference with fixture research data. `--live` is intended to add free public-source adapters, but the CLI currently validates credentials and stops without running the workflow.
 
 ## Commands and flags
 

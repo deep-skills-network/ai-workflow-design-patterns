@@ -14,7 +14,7 @@ uv run --no-sync python demos/06_autonomous_agent.py --offline
 - `python demos/06_autonomous_agent.py` launches the agent lesson.
 - `--offline` is the recommended first run. It uses scripted choices and a simulated cap example.
 - Optional later comparison: add `--openai` for paid hosted inference; the model chooses among fixture tools, not external research sources. Omitting a mode defaults to offline.
-- `--local` is a legacy shared alias for paid `--openai`; it is not local inference.
+- This repository has no Ollama or other local-model mode; offline execution uses scripted choices.
 
 ## Observe–decide–act flow
 

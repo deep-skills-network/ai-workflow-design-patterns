@@ -169,10 +169,20 @@ Trace the first run in this order:
 
 The default fixture intentionally exercises two different feedback paths:
 
-```text
-invalid citation ID -> revise existing draft without new research
-valid but irrelevant evidence -> plan targeted research -> rewrite -> reevaluate
+```mermaid
+flowchart TD
+    Evaluate[Evaluate draft] -->|Invalid citation ID| Revise[Writer fixes citation or wording]
+    Revise --> Recheck[Evaluate revised draft]
+    Evaluate -->|Evidence exists but is irrelevant| Plan[Planner receives specific evidence gap]
+    Plan --> Research[Run targeted approved tasks]
+    Research --> Ingest[Validate and store new evidence]
+    Ingest --> Rewrite[Writer revises using stored evidence]
+    Rewrite --> Recheck
 ```
+
+- A citation-format or presentation problem returns directly to the writer; it does not start new research.
+- An evidence gap goes to the planner, which proposes targeted tasks before the writer revises.
+- Both paths return to evaluation, where the workflow can accept, continue within limits, or stop with a partial result.
 
 Checkpoint: Which counters change in each path, and why must they remain separate under one overall deadline?
 

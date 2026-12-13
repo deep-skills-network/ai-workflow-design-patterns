@@ -36,9 +36,20 @@ A typed model response has the expected shape. It is not automatically true, rel
 
 ### 1. Prompt chaining — dependent stages
 
-```text
-Input -> Extract -> Validate -> Analyze -> Policy gate -> Deliver
+```mermaid
+flowchart LR
+    Input[Input] --> Extract[Extract information]
+    Extract --> Schema{Required fields valid?}
+    Schema -->|No| Stop[Stop and report missing fields]
+    Schema -->|Yes| Analyze[Analyze]
+    Analyze --> Policy{Policy check passes?}
+    Policy -->|No| Stop
+    Policy -->|Yes| Deliver[Deliver result]
 ```
+
+- Extract information first, then check required fields before analysis.
+- A failed schema or policy gate stops downstream work.
+- Only validated, permitted information reaches delivery.
 
 Use chaining when a later stage must consume a validated result from an earlier stage. The contract-intelligence analogy is clause extraction followed by required-field checks, policy assessment, and human review. In the research demo, evidence is extracted, validated, analyzed, and only then passed to the writer.
 
@@ -49,9 +60,18 @@ Use chaining when a later stage must consume a validated result from an earlier 
 
 ### 2. Routing — choose an approved path
 
-```text
-Request -> Typed route -> Approved handler / Clarification / Safe fallback
+```mermaid
+flowchart TD
+    Request[Request] --> Route{Typed route}
+    Route -->|Quick answer| Quick[Limited quick handler]
+    Route -->|Deep research| Deep[Research workflow]
+    Route -->|Clarify| Ask[Ask for missing context]
+    Route -->|Invalid output| Safe[Safe clarification fallback]
 ```
+
+- The router proposes one of the defined routes.
+- Python maps valid routes to approved handlers; invalid output uses the safe fallback.
+- A route chooses a path but does not grant additional permissions.
 
 Use routing when request categories need genuinely different instructions, tools, or handlers. The service-desk analogy routes identity, network, and software issues to separately authorized handlers. The research workflow chooses quick answer, deep research, or clarification.
 
@@ -88,9 +108,19 @@ Use parallelization when work is independent. **Sectioning** assigns different w
 
 ### 4. Orchestrator-workers — dynamic decomposition
 
-```text
-Request -> Proposed task graph -> Validate graph -> Schedule ready tasks -> Synthesize
+```mermaid
+flowchart LR
+    Request[Request] --> Planner[Planner proposes tasks]
+    Planner --> Check{Task graph valid?}
+    Check -->|No| Reject[Reject before dispatch]
+    Check -->|Yes| Schedule[Schedule ready tasks]
+    Schedule --> Workers[Approved workers]
+    Workers --> Synthesize[Synthesize checked results]
 ```
+
+- The planner proposes tasks and dependencies based on the request.
+- Python validates the graph before starting any worker.
+- Valid plans schedule only approved tasks whose dependencies are ready.
 
 Use this pattern when the tasks are not known until the input is examined. A Java-modernization plan may vary by module, dependencies, API changes, configuration, and tests. In this repository, the planner creates question-specific research tasks.
 
@@ -101,11 +131,20 @@ Use this pattern when the tasks are not known until the input is examined. A Jav
 
 ### 5. Evaluator-optimizer — bounded refinement
 
-```text
-Generate -> Evaluate -> Accept
-                |-> Revise -> Evaluate
-                `-> Escalate at limit/no progress
+```mermaid
+flowchart TD
+    Candidate[Candidate output] --> Evaluate{Evaluate against criteria}
+    Evaluate -->|Pass| Accept[Accept]
+    Evaluate -->|Actionable issue| Revise[Revise with feedback]
+    Revise --> Limit{Progress and revisions remain?}
+    Limit -->|Yes| Candidate
+    Limit -->|No| Escalate[Escalate or return partial]
+    Evaluate -->|No progress or hard failure| Escalate
 ```
+
+- Mandatory checks decide whether a candidate can be accepted.
+- Actionable feedback can produce a bounded revision and another evaluation.
+- No progress, a hard failure, or an exhausted limit leads to escalation or a partial result.
 
 Use this pattern when output quality can be assessed and targeted feedback can improve it. The code-generation analogy uses protected build/test feedback; the generator must not rewrite the tests. The research workflow combines deterministic citation checks with fallible semantic assessment.
 
@@ -116,9 +155,19 @@ Use this pattern when output quality can be assessed and targeted feedback can i
 
 ## Bounded autonomy
 
-```text
-Observe -> Decide -> Authorized action -> Validate observation -> Continue / Complete / Handoff
+```mermaid
+flowchart LR
+    Observe[Observe result] --> Decide[Choose next step]
+    Decide --> Gate{Authorized tool and valid arguments?}
+    Gate -->|Yes| Act[Run approved read-only action]
+    Act --> Observe
+    Gate -->|No| Handoff[Stop with partial findings]
+    Decide -->|Complete or limit reached| Finish[Return or hand off]
 ```
+
+- The next action depends on the observation, so the model may choose among available tools.
+- Python validates the request and authorizes only registered read-only actions.
+- The loop ends when work is complete or a code-owned limit requires a partial handoff.
 
 Autonomy is useful when discoveries determine the next diagnostic or research step. The incident-response analogy permits read-only log and metric inspection while excluding restart, rollback, shell, and write actions.
 
@@ -136,17 +185,27 @@ A fixed workflow is safer and simpler when the sequence is known, auditability i
 
 The complete example combines the patterns without turning every component into an agent:
 
-```text
-Question -> Router -> quick answer / clarification
-                 `-> Planner -> validated task graph
-                                -> bounded Web / GitHub / Papers workers
-                                -> normalize and store evidence
-                                -> Writer -> Evaluator -> accepted brief
-                                      ^          | revise
-                                      |          | research_again -> targeted Planner
-                                      `----------'
-                                             `-> partial / escalation at limits
+```mermaid
+flowchart TD
+    Question[Question] --> Router[Router]
+    Router -->|Quick answer or clarify| Return[Return limited response]
+    Router -->|Deep research| Planner[Planner]
+    Planner --> Validate{Validate plan}
+    Validate -->|Invalid| Partial[Reject or return partial]
+    Validate -->|Valid| Workers[Bounded research workers]
+    Workers --> Store[Validate and store evidence]
+    Store --> Writer[Writer drafts cited brief]
+    Writer --> Evaluator[Evaluator checks draft]
+    Evaluator -->|Accept| Brief[Render supported brief]
+    Evaluator -->|Revise wording| Writer
+    Evaluator -->|Evidence gap| Planner
+    Evaluator -->|Limit or uncertainty| Partial
 ```
+
+- The router returns quick answers and clarification requests directly; deep research proceeds through planning and validation.
+- Approved workers gather evidence, which the application validates and stores before writing.
+- The evaluator sends writing issues to the writer and evidence gaps to targeted planning.
+- Invalid plans, exhausted limits, or unresolved uncertainty stop acceptance and produce a partial result or handoff.
 
 The four logical layers are responsibilities within a modular monolith, not separate services:
 

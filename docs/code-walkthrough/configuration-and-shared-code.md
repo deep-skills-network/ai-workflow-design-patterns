@@ -49,7 +49,7 @@ This repository ignores `.env`, virtual environments, caches, SQLite files, logs
 | Module / symbol | Purpose | Control lesson |
 |---|---|---|
 | `common/cli.py: add_mode_flags` | Adds mutually exclusive execution flags | Mode selection is explicit |
-| `selected_mode` | Defaults to offline; maps deprecated `--local` to paid mode | No silent fallback |
+| `selected_mode` | Defaults to offline; maps explicit mode flags to their execution modes | No silent fallback |
 | `ModelConfig` | Immutable model and runtime settings | Pass config as data |
 | `load_model_config` | Loads dotenv, checks credentials/endpoint/model/reasoning | Fail early with actionable errors |
 | `make_agent` | Selects Responses API, disables hosted tracing, sets output/reasoning options | SDK setup is centralized |
@@ -93,7 +93,7 @@ Run from repository root in PowerShell or POSIX shell:
 | `uv run --no-sync python -m deep_research.main --offline --run-id learner-01 --resume` | Resume matching saved run; `--resume` does not intentionally reset stored counters |
 | `uv run --no-sync python demos/06_autonomous_agent.py --openai` | Optional paid inference/tool-choice comparison |
 
-Do not combine execution mode flags. `--live` means paid inference plus allowed free public adapters, not a free model. The end-to-end CLI currently validates paid configuration and then explicitly stops before paid/live execution; see [Full application walkthrough](full-application.md). That is a current implementation limit, not a verified live workflow.
+Do not combine mode flags. `--openai` is paid GPT-6 Luna inference using fixture research data. `--live` is intended to add permitted free public-source calls, but the integrated CLI currently validates paid configuration and stops without running the workflow; see [Full application walkthrough](full-application.md). There is no Ollama or other local-model mode.
 
 ## Safe config-change workflow
 

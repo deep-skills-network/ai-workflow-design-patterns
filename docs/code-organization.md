@@ -70,7 +70,7 @@ Use `common` for concepts required by more than one pattern or use-case module. 
 | `model_backend.py` | Typed model-call helper | Keeps provider execution behind a narrow typed interface |
 | `runtime.py` | Deadlines, request/retry budgets and cost estimates | Limits must apply across workflow stages, not inside one worker only |
 | `logging_config.py` | Local structured context and redaction | Logs need consistent correlation and secret handling |
-| `cli.py` | Mutually exclusive mode flags and shared teaching output | All commands must interpret `--offline`, `--openai` and `--local` consistently |
+| `cli.py` | Mutually exclusive mode flags and shared teaching output | Shared CLI flags define offline, paid OpenAI, and currently unavailable live modes consistently |
 
 Best practices demonstrated:
 

@@ -52,4 +52,4 @@ The request contract bounds question/scope. An enum limits output to `quick_answ
 
 ## Next design
 
-For paid comparison run `uv run --no-sync python demos/02_routing.py --openai`; `--openai` means hosted inference, not live research. Shared command flags are explained in [Configuration and shared code](configuration-and-shared-code.md). Routing selects a path but does not speed independent tasks within it. [Parallelization](03-parallelization.md) adds bounded concurrency and partial outcomes.
+For paid comparison run `uv run --no-sync python demos/02_routing.py --openai`; `--openai` means paid hosted inference using fixture data, not live research. Shared command flags are explained in [Configuration and shared code](configuration-and-shared-code.md). Routing selects a path but does not speed independent tasks within it. [Parallelization](03-parallelization.md) adds bounded concurrency and partial outcomes.

@@ -39,4 +39,4 @@ A typed schema cannot prove truth. A prompt cannot enforce authorization. Each c
 
 ## Command convention
 
-Commands are written for PowerShell from the repository root; the same `uv run` commands work in macOS/Linux shells. First set up with `uv sync --locked`. `uv run` selects the managed environment; `--no-sync` avoids dependency installation/resolution on every demo run. `--offline` is deterministic and free; `--openai` explicitly selects paid hosted inference; no mode flag defaults to offline. Never treat a sample command as evidence it has been executed.
+Commands are written for PowerShell from the repository root; the same `uv run` commands work in macOS/Linux shells. First set up with `uv sync --locked`. `uv run` selects the managed environment; `--no-sync` avoids dependency installation/resolution on every demo run. `--offline` is deterministic and free; `--openai` explicitly selects paid hosted inference with fixture data; `--live` is not implemented end to end; no mode flag defaults to offline. Never treat a sample command as evidence it has been executed.

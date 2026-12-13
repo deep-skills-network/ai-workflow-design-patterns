@@ -70,16 +70,19 @@ uv run --no-sync python -m pytest -q
 
 ## Execution modes
 
-Choose exactly one mode for a run. If no mode is supplied, the application uses `--offline`.
+The core course uses `--offline`, which is the default when no mode flag is supplied. The other modes are different in both cost and source access:
 
-- `--offline` (default): deterministic authored fixtures and scripted decisions, always labeled `OFFLINE / SIMULATED`. After `uv sync --locked`, `uv run --no-sync` does not resolve packages or contact a model/server.
-- `--openai`: paid GPT-6 Luna inference through the official OpenAI Agents SDK and Responses integration in the demos that implement it, using fixture data. Requires `OPENAI_API_KEY`. The integrated `deep_research.main` workflow currently runs offline only.
-- `--live`: the integrated CLI currently validates paid configuration and then stops; live end-to-end research is not implemented. The standalone adapters are constrained examples, not a completed live workflow.
-- `--local`: legacy compatibility alias for `--openai`; it means paid hosted inference, not a local model.
+| Mode | Model inference | Research/source access | Availability |
+|---|---|---|---|
+| `--offline` | Scripted decisions; no model call | Authored local fixtures only | Available across the course; free and repeatable |
+| `--openai` | Paid GPT-6 Luna through the official OpenAI Agents SDK and Responses API | Fixture data only; no live research requests | Implemented in demos 00, 01, 02, and 06. The integrated `deep_research.main` workflow is offline-only. |
+| `--live` | Intended to use paid GPT-6 Luna | Intended to add permitted free public adapters, such as documentation, GitHub REST, and Crossref | Not implemented end to end. The integrated CLI validates paid configuration, then stops without running research. |
+
+There is no Ollama or other local-model mode. `--offline` is a deterministic simulation, not local LLM inference.
 
 For a demo that implements paid inference, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and leave `OPENAI_MODEL=gpt-6-luna` unless you intentionally choose a documented override. `.env` never overrides explicit environment variables. Prompts and other model inputs are transmitted to OpenAI. Hosted SDK tracing is disabled; local logs are used instead.
 
-The application never silently switches modes. A missing key produces an actionable error. Paid execution is optional; do not use it without a request/token budget. Pre-call limits reduce spending risk, but in-flight requests and provider billing mean the application cannot guarantee an exact dollar cap. Reported cost is only an estimate, not an invoice.
+Paid inference is optional. Missing credentials or model access produce an error; the application never silently switches modes or models. Use paid inference only with a bounded request/token budget. Pre-call limits reduce spending risk, but in-flight requests and provider billing mean the application cannot guarantee an exact dollar cap. Any reported cost is an estimate, not an invoice.
 
 ## Course roadmap
 
@@ -128,15 +131,28 @@ For an independent learning path through each demo—including file intention, c
 
 ## Final architecture
 
-```text
-Question -> Router -> quick / clarify
-                 `-> Planner -> validated task DAG -> bounded workers
-                                                   -> evidence store
-                                                   -> Writer -> Evaluator
-                                                      ^        | revise
-                                                      |        | research_again -> targeted Planner
-                                                      `--------'
+```mermaid
+flowchart TD
+    Q[Question] --> R[Router]
+    R -->|quick answer or clarify| X[Return limited response]
+    R -->|deep research| P[Planner]
+    P --> V{Validate task plan}
+    V -->|valid| W[Bounded workers]
+    V -->|invalid| H[Reject plan]
+    W --> E[Evidence store]
+    E --> D[Writer]
+    D --> G[Evaluator]
+    G -->|accept| A[Render cited brief]
+    G -->|revise draft| D
+    G -->|research missing evidence| P
+    G -->|limit or uncertainty| H2[Partial result or handoff]
 ```
+
+- The router sends quick questions and requests needing clarification to a limited response path; deep research continues to planning.
+- Python validates the proposed task plan before dispatching bounded workers. Invalid plans are rejected without running workers.
+- Workers return evidence to the store, and the writer uses that stored evidence to draft a brief.
+- The evaluator accepts a supported draft, sends writing issues back to the writer, or sends evidence gaps to the planner for targeted research.
+- If a limit is reached or uncertainty remains, the workflow returns a partial result or hands off instead of claiming acceptance.
 
 The four logical layers—CLI, intelligence, knowledge, and operations—are modules, not microservices. **Retrieval** obtains permitted source data. This teaching app's **memory** is run-scoped SQLite evidence/checkpoints. A **checkpoint** is recoverable workflow state, not exactly-once distributed execution. A **trace/span** is correlated timing/context for a run/stage; these local logs are trace-like, not full OpenTelemetry tracing.
 

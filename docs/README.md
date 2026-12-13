@@ -12,10 +12,20 @@ This folder contains the explanations that accompany the runnable lessons. If yo
 6. **Review boundaries:** Use [Configuration and shared code](code-walkthrough/configuration-and-shared-code.md) for shared contracts and flags. Read [Code organization](code-organization.md) when you need the folder map, dependency direction, or guidance for extending the project.
 7. **Finish and extend:** Complete the study guide capstone. The external-tools reading is an optional extension after the eight core commands; return to the theory reference for review.
 
-```text
-Root README → Theory quick reference → Self-paced study guide
-                                      ↘ matching code walkthroughs → Full application
+```mermaid
+flowchart TD
+    Root[Root README and setup] --> Theory[Skim theory quick reference]
+    Theory --> Study[Follow self-paced study guide]
+    Study --> Lesson[Run each core lesson offline]
+    Study --> Walkthrough[Open matching code walkthrough]
+    Lesson --> Full[Trace the full application]
+    Walkthrough --> Full
 ```
+
+- The root README prepares the environment and points to this learning path.
+- The theory reference introduces the concepts; the study guide sets the lesson order and exercises.
+- Run each lesson offline and consult its walkthrough while tracing the code.
+- Finish by tracing how the patterns combine in the full application.
 
 ## What each document is for
 
