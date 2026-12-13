@@ -19,7 +19,7 @@ from pydantic import ValidationError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.cli import add_mode_flags, selected_mode
-from common.model_config import load_model_config, make_agent
+from common.model_config import load_model_config, make_agent, make_model_client, make_sdk_model
 from common.schemas import ExecutionMode, ResearchRequest, Route, RouteDecision
 from deep_research.router import offline_route
 
@@ -113,12 +113,10 @@ def make_openai_router() -> tuple[Router, Callable[[], Awaitable[None]]]:
     """Create a bounded typed router with caller-owned transport lifecycle."""
 
     from agents import MaxTurnsExceeded, ModelBehaviorError, Runner, UserError
-    from agents.models.openai_responses import OpenAIResponsesModel
     from openai import (
         APIConnectionError,
         APIStatusError,
         APITimeoutError,
-        AsyncOpenAI,
         AuthenticationError,
         BadRequestError,
         PermissionDeniedError,
@@ -127,8 +125,8 @@ def make_openai_router() -> tuple[Router, Callable[[], Awaitable[None]]]:
 
     config = load_model_config(ExecutionMode.OPENAI)
     operation_timeout = min(config.limits.operation_timeout_seconds, config.limits.deadline_seconds)
-    client = AsyncOpenAI(max_retries=0, timeout=operation_timeout)
-    sdk_model = OpenAIResponsesModel(model=config.model, openai_client=client)
+    client = make_model_client(config, operation_timeout)
+    sdk_model = make_sdk_model(config, client)
     agent = make_agent(
         name="Research request router",
         instructions=(

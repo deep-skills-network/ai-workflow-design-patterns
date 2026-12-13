@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.cli import add_mode_flags, selected_mode
-from common.model_config import load_model_config, make_agent
+from common.model_config import load_model_config, make_agent, make_model_client, make_sdk_model
 from common.runtime import BudgetExceeded, RuntimeBudget
 from common.schemas import ExecutionMode, RuntimeCounters, RuntimeLimits
 
@@ -228,12 +228,10 @@ async def run_paid_agent(mode: ExecutionMode) -> AgentOutcome:
     """Run genuine SDK inference with bounded read-only fixture tools."""
 
     from agents import MaxTurnsExceeded, ModelBehaviorError, Runner, UserError, function_tool
-    from agents.models.openai_responses import OpenAIResponsesModel
     from openai import (
         APIConnectionError,
         APIStatusError,
         APITimeoutError,
-        AsyncOpenAI,
         AuthenticationError,
         BadRequestError,
         PermissionDeniedError,
@@ -247,7 +245,7 @@ async def run_paid_agent(mode: ExecutionMode) -> AgentOutcome:
         config.limits.operation_timeout_seconds,
         config.limits.deadline_seconds,
     )
-    client = AsyncOpenAI(max_retries=0, timeout=operation_timeout)
+    client = make_model_client(config, operation_timeout)
 
     @function_tool(
         name_override="search_docs",
@@ -274,7 +272,7 @@ async def run_paid_agent(mode: ExecutionMode) -> AgentOutcome:
         return observation.model_dump_json()
 
     try:
-        sdk_model = OpenAIResponsesModel(model=config.model, openai_client=client)
+        sdk_model = make_sdk_model(config, client)
         agent = make_agent(
             name="Bounded read-only investigator",
             instructions=(
