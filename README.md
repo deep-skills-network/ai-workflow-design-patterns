@@ -8,7 +8,7 @@ The teaching approach is architecture first, SDK second. Python owns authorizati
 
 The repository is self-contained: the README, source code, teaching data, exercises, and tests provide everything needed to follow the learning path without the companion presentation.
 
-> **Theory first:** Read the [AI workflow design patterns quick reference](docs/theory-quick-reference.md) before running the examples. It summarizes execution ownership, the five patterns, bounded autonomy, evidence, feedback loops, runtime controls, and pattern-selection questions in one place.
+> **Start here:** This README is the course entry point. For the complete self-paced sequence and a map of all learning material, open the [docs learning hub](docs/README.md). The recommended first reading there is the [theory quick reference](docs/theory-quick-reference.md), followed by the [self-paced study guide](docs/self-paced-study-guide.md).
 
 For information about upcoming live courses, the mentor's professional background, or other enquiries, see the mentor's website and LinkedIn details in the **About the mentor** section at the end of this document.
 
@@ -44,15 +44,9 @@ By the end of the course, you should be able to:
 
 An **augmented LLM** is a model combined with retrieval, memory, or tools. **Tool calling** lets a model propose a function call; application code still authorizes and executes it. A **contract** is a typed input/output schema, and a **validation gate** stops invalid data before downstream work. **Provenance** records where evidence came from; an **evidence ID** is a run-scoped stable reference to it.
 
-## How the code is organized
+## The learning path
 
-The repository is a modular monolith organized by responsibility: runnable lessons live in `demos`, complete use-case decisions in `deep_research`, shared contracts and operational controls in `common`, constrained external adapters in `tools`, deterministic teaching data in `fixtures`, and executable design claims in `tests`.
-
-Read the [Code organization and maintainability guide](docs/code-organization.md) for folder-by-folder file maps, dependency and workflow diagrams, testing strategy, comment conventions, and a checklist for adding features without weakening module boundaries.
-
-If you are learning without an instructor, follow the [Self-paced study guide](docs/self-paced-study-guide.md). It provides a read–run–trace–verify sequence, checkpoints, safe experiments, and a capstone for every lesson.
-
-For a fast refresher before a demo or workshop, use the [Theory quick reference](docs/theory-quick-reference.md), then return to the course roadmap below.
+The [docs learning hub](docs/README.md) explains what each document is for and gives the full browsing sequence. In brief: read the [theory quick reference](docs/theory-quick-reference.md), complete the [self-paced study guide](docs/self-paced-study-guide.md) while using the [code walkthroughs](docs/code-walkthrough/README.md), and consult the [code organization guide](docs/code-organization.md) when you want to understand module boundaries or make changes. The [course roadmap](#course-roadmap) below remains the quick command index.
 
 ## How to use this as a self-paced course
 

@@ -1,6 +1,6 @@
 # AI workflow design patterns: theory quick reference
 
-Read this before running the demos. It condenses the course’s architectural ideas into a short revision guide; the [self-paced study guide](self-paced-study-guide.md) then pairs each idea with code, tests, and exercises.
+Read this before running the demos. It condenses the course’s architectural ideas into a short revision guide; the [self-paced study guide](self-paced-study-guide.md) then pairs each idea with code, tests, and exercises. For the complete browsing path, see the [docs learning hub](README.md).
 
 The running question is:
 

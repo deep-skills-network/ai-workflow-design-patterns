@@ -1,5 +1,7 @@
 # Code organization and maintainability guide
 
+This is a repository navigation and extension reference, not another step-by-step course. If you are learning the patterns, begin with the root [README](../README.md), then follow the [docs learning hub](README.md) and [self-paced study guide](self-paced-study-guide.md). Return here when you want to locate a responsibility, understand dependency direction, or decide where a code change belongs.
+
 This repository teaches workflow architecture through its folder structure as well as through its runtime behavior. The goal is not to create the largest possible number of modules. It is to put each kind of decision in one predictable place, keep dependencies flowing in a clear direction, and make important behavior testable without paid inference or network access.
 
 The project is a **modular monolith**: one Python application with logical boundaries. These folders are not independent services. Keeping them together makes the examples easier to run, debug, refactor, and test while still demonstrating separation of concerns.

@@ -1,5 +1,7 @@
 # Self-paced study guide
 
+This is the course plan: it tells you what to do lesson by lesson. Start at the root [README](../README.md) for setup and the command overview, then use the [docs learning hub](README.md) to understand how this guide, the code walkthroughs, and the code organization reference fit together. For each demo below, read its matching [code walkthrough](code-walkthrough/README.md) entry as you trace the implementation; the organization guide is optional until you need to navigate or modify modules.
+
 This guide turns the repository into a course you can complete without an instructor or the companion presentation. It tells you what to read, what to run, what to look for in the output, and what you should be able to explain before moving on.
 
 The recurring question is deliberately realistic but not answered in advance:
