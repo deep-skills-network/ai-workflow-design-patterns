@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Progression of AI workflow patterns</title>
+  <desc id="desc">Seven stages move from a single model call through chaining, routing, parallel work, dynamic planning, bounded refinement, and a bounded agent. Each stage adds a control while Python retains workflow guardrails.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.card{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:16}.accent{fill:#0f766e}.title{font:700 18px Arial,sans-serif;fill:#0f172a}.body{font:14px Arial,sans-serif;fill:#334155}.small{font:13px Arial,sans-serif;fill:#475569}.arrow{stroke:#64748b;stroke-width:2.4;marker-end:url(#arrow)}.band{fill:#e2e8f0;rx:12}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="560"/>
+  <text x="36" y="42" class="title" font-size="24">Add complexity only when the previous design shows a need</text>
+  <g transform="translate(30,78)">
+    <rect class="card" x="0" y="0" width="260" height="145"/><rect class="accent" x="0" y="0" width="12" height="145" rx="6"/>
+    <text class="title" x="28" y="34">00 · One call</text><text class="body" x="28" y="66">Question → report</text><text class="small" x="28" y="96">Gap: opaque result;</text><text class="small" x="28" y="116">no blocking evidence gate</text>
+    <line class="arrow" x1="265" y1="72" x2="300" y2="72"/>
+    <rect class="card" x="310" y="0" width="260" height="145"/><rect class="accent" x="310" y="0" width="12" height="145" rx="6"/>
+    <text class="title" x="338" y="34">01 · Chain</text><text class="body" x="338" y="66">Extract → gate → analyze</text><text class="small" x="338" y="96">Adds dependency and</text><text class="small" x="338" y="116">intermediate validation</text>
+    <line class="arrow" x1="575" y1="72" x2="610" y2="72"/>
+    <rect class="card" x="620" y="0" width="260" height="145"/><rect class="accent" x="620" y="0" width="12" height="145" rx="6"/>
+    <text class="title" x="648" y="34">02 · Route</text><text class="body" x="648" y="66">Choose approved handler</text><text class="small" x="648" y="96">Adds typed choice and</text><text class="small" x="648" y="116">safe fallback</text>
+    <line class="arrow" x1="885" y1="72" x2="920" y2="72"/>
+    <rect class="card" x="930" y="0" width="240" height="145"/><rect class="accent" x="930" y="0" width="12" height="145" rx="6"/>
+    <text class="title" x="958" y="34">03 · Parallelize</text><text class="body" x="958" y="66">Known tasks overlap</text><text class="small" x="958" y="96">Adds concurrency bounds</text><text class="small" x="958" y="116">and partial outcomes</text>
+    <path class="arrow" d="M1050 150 C1050 205 1115 205 1115 250" fill="none"/>
+    <rect class="card" x="930" y="260" width="240" height="145"/><rect class="accent" x="930" y="260" width="12" height="145" rx="6"/>
+    <text class="title" x="958" y="294">04 · Orchestrate</text><text class="body" x="958" y="326">Plan depends on request</text><text class="small" x="958" y="356">Adds graph validation</text><text class="small" x="958" y="376">before dispatch</text>
+    <line class="arrow" x1="925" y1="332" x2="890" y2="332"/>
+    <rect class="card" x="620" y="260" width="260" height="145"/><rect class="accent" x="620" y="260" width="12" height="145" rx="6"/>
+    <text class="title" x="648" y="294">05 · Refine</text><text class="body" x="648" y="326">Evaluate → revise</text><text class="small" x="648" y="356">Adds acceptance criteria,</text><text class="small" x="648" y="376">progress and stop caps</text>
+    <line class="arrow" x1="615" y1="332" x2="580" y2="332"/>
+    <rect class="card" x="310" y="260" width="260" height="145"/><rect class="accent" x="310" y="260" width="12" height="145" rx="6"/>
+    <text class="title" x="338" y="294">06 · Bounded agent</text><text class="body" x="338" y="326">Model selects next action</text><text class="small" x="338" y="356">Adds adaptive choice;</text><text class="small" x="338" y="376">code retains permissions</text>
+  </g>
+  <rect class="band" x="30" y="510" width="1140" height="34"/>
+  <text x="55" y="532" class="small">Across every step: validate inputs · validate outputs · enforce policy · bound runtime · define failure and handoff</text>
+</svg>

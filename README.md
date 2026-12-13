@@ -256,3 +256,7 @@ This project is available under the [MIT License](LICENSE).
   <a href="https://www.linkedin.com/in/sanjay-negi-ai/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </p>
 <!-- skillup-branding:end -->
+
+## Demo code walkthroughs
+
+For an independent learning path through each demo—including file intention, component maps, terms, command flags, gates, configuration, and failure handling—see [docs/code-walkthrough/README.md](docs/code-walkthrough/README.md). The notes are architectural walkthroughs, not line-by-line code reviews.
