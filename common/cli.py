@@ -14,7 +14,7 @@ from common.schemas import ExecutionMode
 def add_mode_flags(parser: argparse.ArgumentParser, live: bool = False) -> None:
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--offline", action="store_true", help="deterministic, no-network fixtures (default)")
-    group.add_argument("--openai", action="store_true", help="paid GPT-6 Luna inference with fixtures")
+    group.add_argument("--openai", action="store_true", help="real model inference with fixtures; provider from MODEL_PROVIDER (openai or ollama)")
     if live:
         group.add_argument("--live", action="store_true", help="not implemented: planned paid inference plus public adapters")
 

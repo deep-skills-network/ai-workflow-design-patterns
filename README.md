@@ -80,7 +80,28 @@ The core course uses `--offline`, which is the default when no mode flag is supp
 
 There is no Ollama or other local-model mode. `--offline` is a deterministic simulation, not local LLM inference.
 
-For a demo that implements paid inference, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and leave `OPENAI_MODEL=gpt-6-luna` unless you intentionally choose a documented override. `.env` never overrides explicit environment variables. Prompts and other model inputs are transmitted to OpenAI. Hosted SDK tracing is disabled; local logs are used instead.
+For a demo that implements paid inference, copy `.env.example` to `.env`, set `MODEL_PROVIDER=openai` and `OPENAI_API_KEY`, and leave `OPENAI_MODEL=gpt-6-luna` unless you intentionally choose a documented override. `.env` never overrides explicit environment variables. Prompts and other model inputs are transmitted to OpenAI. Hosted SDK tracing is disabled; local logs are used instead.
+
+### Free local inference with Ollama
+
+The `--openai` flag means "real model inference". Set `MODEL_PROVIDER=ollama` (the `.env.example` default) to send it to a local [Ollama](https://ollama.com) server instead of OpenAI. No API key is needed and no prompt leaves your machine. This was tested with Ollama 0.31.2 and `llama3.1:8b`.
+
+```bash
+ollama pull llama3.1:8b
+uv run --no-sync python demos/00_baseline.py --openai
+```
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint |
+| `OLLAMA_MODEL` | `llama3.1:8b` | Any pulled model; demo 06 needs tool-calling support |
+| `OLLAMA_OPERATION_TIMEOUT_SECONDS` | `120` | Per-request timeout (max 120); covers the first model load |
+
+How the Ollama provider differs from OpenAI:
+
+- It uses Chat Completions instead of the Responses API, at temperature 0, with no reasoning setting.
+- Ollama cannot compile the schema keywords `minLength`, `maxLength` or `format`, or regex shorthands such as `\d`. Those length limits are left out of the schema sent to the model and restated as hints, and patterns are rewritten (for example, `\d` becomes `[0-9]`). Pydantic still validates every original constraint after the reply. If a small model breaks one, the demo reports a contract failure; this is the designed gate behaviour, not a setup error.
+- The printed cost estimate still uses GPT-6 Luna list prices. Local inference is free.
 
 Paid inference is optional. Missing credentials or model access produce an error; the application never silently switches modes or models. Use paid inference only with a bounded request/token budget. Pre-call limits reduce spending risk, but in-flight requests and provider billing mean the application cannot guarantee an exact dollar cap. Any reported cost is an estimate, not an invoice.
 
