@@ -27,19 +27,10 @@ uv run --no-sync python demos/02_routing.py --offline
 | `offline_router` / `make_openai_router` | Simulated or real classifier | Same contract, different inference source |
 | `run_scenarios` / `display` / `main` | Exercises definition, adoption, ambiguity, malformed output | Rejections are expected results |
 
-```mermaid
-flowchart LR
-    R[ResearchRequest] --> M[Router proposes enum]
-    M --> V{RouteDecision valid?}
-    V -->|No| C[Clarify safely]
-    V -->|Yes| H[Python allowlist]
-    H --> Q[Quick answer]
-    H --> D[Deep research handoff]
-    H --> C
-```
+![02 routing workflow diagram with code symbols and color legend](assets/02-routing.svg)
 
-- The router proposes one of the typed routes; Python validates it and looks up only an approved handler.
-- Invalid routes clarify safely, and a valid route does not grant additional permissions.
+- `ResearchRequest` is the input contract; `evaluate_payload()` validates the proposed `RouteDecision` and converts malformed output to clarification.
+- `dispatch()` uses the fixed `HANDLERS` allowlist. A route selects a handler but never grants new authority.
 
 ## Terms and gates
 

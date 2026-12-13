@@ -17,21 +17,10 @@ uv run --no-sync python demos/01_prompt_chaining.py --offline
 
 ## Flow
 
-```mermaid
-flowchart LR
-    D[Fixture document] --> E[Extract candidate]
-    E --> S{Schema gate}
-    S -->|valid| P{Source/content policy}
-    S -->|invalid| X[Stop before analysis]
-    P -->|allowed| A[Analyze]
-    P -->|rejected| Y[Stop before writer]
-    A --> V{Provenance gate}
-    V -->|valid| W[Write report]
-    V -->|invalid| Z[Stop]
-```
+![01 prompt chaining workflow diagram with code symbols and color legend](assets/01-prompt-chaining.svg)
 
-- Each stage receives output only after the previous schema or policy gate passes.
-- A failed gate stops the chain before the dependent analysis or writing stage.
+- `run_chain()` validates `ExtractionCandidate` into `ExtractedEvidence`, then applies source and untrusted-text policy before analysis.
+- `validate_analysis()` and `validate_report()` are output/provenance gates; a failure stops later stages.
 
 Missing fields stop at the schema gate; counters show downstream calls were prevented. A synthetic instruction-like example exercises policy rejection. Successful intermediate output can be retained if a later stage fails.
 

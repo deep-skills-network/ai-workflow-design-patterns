@@ -2,7 +2,7 @@
 
 These are implementation companions to the main course sequence, not a separate prerequisite. Start at the [root README](../../README.md), use the [docs learning hub](../README.md) to choose material, and follow the [self-paced study guide](../self-paced-study-guide.md) for lesson order and checkpoints. Open the matching walkthrough as you trace each demo.
 
-These notes teach the design of the runnable examples, not every line of Python. Start with this page, then read demos 00–06 in order. The sequence begins with one vanilla LLM call and adds control only when a limitation motivates it. Each lesson begins with the file’s intention and includes commands, terms, components, gates, and failure behavior.
+These notes teach the design of the runnable examples, not every line of Python. Start with this page, then read demos 00–06 in order. The sequence begins with one vanilla LLM call and adds control only when a limitation motivates it. Each lesson begins with the file’s intention and includes commands, terms, components, gates, and failure behavior. Each SVG diagram uses color to distinguish AI calls, application control, contracts, source/tool work, and outcomes. The legend defines the colors; node labels point to the class, function, schema, or policy gate in the source files.
 
 The recurring question is illustrative: **Should our enterprise adopt OpenTelemetry for observability across its Java microservices?** Fixture content is synthetic. Genuine paid model inference does not turn fixture evidence into genuine research or guarantee truth.
 

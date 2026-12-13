@@ -29,23 +29,11 @@ uv run --no-sync python -m deep_research.main --help
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    CLI[main.py: parse, configure, render] --> R[router.py]
-    R --> P[planner.py]
-    P --> W[workers.py: scheduler]
-    W --> E[evidence_store.py]
-    E --> D[writer.py]
-    D --> V[evaluator.py]
-    V -->|revise| D
-    V -->|research_again| P
-    V -->|accepted / partial / escalate| CLI
-    O[common runtime, limits, logs] -. governs .-> CLI
-    O -. governs .-> W
-```
+![full application workflow diagram with code symbols and color legend](assets/full-application.svg)
 
-- The CLI starts and renders the run; the workflow coordinates routing, planning, workers, evidence, writing, and evaluation.
-- The evaluator sends presentation fixes to the writer and evidence gaps to targeted planning; shared runtime limits govern execution and stopping.
+- `main()` validates the request and `DeepResearchWorkflow.run()` owns routing, planning, feedback loops, counters, and stopping.
+- `validate_plan()` and `run_plan()` gate dispatch; `EvidenceStore.add()` assigns run-scoped evidence before writing.
+- `evaluate_offline()` validates citations and authored support relationships, then routes to accept, revise, targeted research, or partial status.
 
 ## Source file map
 

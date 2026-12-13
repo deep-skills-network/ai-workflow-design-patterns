@@ -30,19 +30,10 @@ uv run --no-sync python demos/05_evaluator_optimizer.py --offline
 | `no_progress_optimizer` | Exercises no-progress/cap path | Demonstrates handoff |
 | `display` / `main` | Shows history and counters | Expected cap is not crash |
 
-```mermaid
-flowchart LR
-    C[Candidate] --> T[Protected checks]
-    T --> E{Evaluator}
-    E -->|checks pass| A[Accept]
-    E -->|actionable issue| F[Targeted feedback]
-    F --> R[Revise within cap]
-    R --> C
-    E -->|failure / no progress / cap| H[Escalate]
-```
+![05 evaluator optimizer workflow diagram with code symbols and color legend](assets/05-evaluator-optimizer.svg)
 
-- Protected checks evaluate each candidate before acceptance.
-- Actionable feedback may trigger a bounded revision; failure, no progress, or reaching the cap leads to escalation.
+- `SafeChangeCandidate` and `ProtectedCheckReport` are typed boundaries; `evaluate_candidate()` owns mandatory acceptance checks.
+- `refine()` evaluates the candidate before checking whether another revision is allowed. Fingerprints make unchanged revisions visible; the revision cap is the enforced stop.
 
 ## Terms and gates
 

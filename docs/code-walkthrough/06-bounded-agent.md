@@ -18,19 +18,10 @@ uv run --no-sync python demos/06_autonomous_agent.py --offline
 
 ## Observe–decide–act flow
 
-```mermaid
-flowchart LR
-    Q[Bounded question] --> M[Model proposes next action]
-    M --> P{Python policy and argument gate}
-    P -->|allowed| T[Read-only fixture tool]
-    P -->|denied| H[Stop / partial handoff]
-    T --> O[Validated observation]
-    O --> M
-    M --> F[Final answer or bounded stop]
-```
+![06 bounded agent workflow diagram with code symbols and color legend](assets/06-bounded-agent.svg)
 
-- The model proposes a next action from observations, while Python validates arguments and authorizes only registered read-only tools.
-- Each observation returns to the decision step until the model finishes or a code-owned bound produces a partial handoff.
+- `SearchQuery` and `validate_query()` gate tool arguments; `execute_authorized_tool()` checks the fixed registry and counts calls before dispatch.
+- Only read-only fixture handlers can run. `ToolObservation` is the output contract; turn, call, and deadline bounds stop the loop.
 
 ## Components
 

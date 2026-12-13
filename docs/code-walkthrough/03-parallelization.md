@@ -18,20 +18,10 @@ uv run --no-sync python demos/03_parallelization.py --offline --time-scale 0.01
 
 ## Flow and component map
 
-```mermaid
-flowchart TB
-    P[Known task set] --> A[Security / Web]
-    P --> B[Correctness / GitHub]
-    P --> C[Performance / Papers]
-    A --> G[Bounded gather]
-    B --> G
-    C --> G
-    G --> R[Preserve success and failure]
-    R --> V[Reconcile disagreement]
-```
+![03 parallelization workflow diagram with code symbols and color legend](assets/03-parallelization.svg)
 
-- The known task set is split among independent specialist workers.
-- Bounded gathering preserves both successful results and worker failures; reconciliation checks disagreements before verification.
+- `parse_time_scale()` bounds the demo input, while `run_workers()` bounds concurrency and gathers independent `WorkerResult` values.
+- `execute_worker()` converts timeouts and failures to statuses; cancellation propagates. The separate voting example passes repeated judgments to `reconcile_votes()`, which preserves disagreement.
 
 | Component/function | Purpose | Learner focus |
 |---|---|---|

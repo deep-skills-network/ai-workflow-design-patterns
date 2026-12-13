@@ -28,19 +28,11 @@ uv run --no-sync python demos/04_orchestrator_workers.py --offline
 | `invalid_plan_rejections` | Shows cycle/unknown worker rejection | Zero dispatch on invalid plan |
 | `main` | Runs valid plans and failure scenarios | Expected rejection is displayed |
 
-```mermaid
-flowchart LR
-    Q[Question] --> P[Planner proposal]
-    P --> V{Validate graph}
-    V -->|invalid| X[Reject; dispatch zero]
-    V -->|valid| S[Schedule ready tasks]
-    S --> W[Approved workers]
-    W --> R[Check results]
-    R --> Y[Synthesize]
-```
+![04 orchestrator workers workflow diagram with code symbols and color legend](assets/04-orchestrator-workers.svg)
 
-- The planner proposes a task graph, but Python validates it before any task is dispatched.
-- Valid plans schedule approved ready tasks; invalid plans stop with zero dispatch, and only checked results reach synthesis.
+- `ResearchRequest`, `ResearchPlan`, and `ResearchTask` define typed inputs; `validate_plan()` rejects invalid graphs before dispatch.
+- `worker_registry()` authorizes handlers and `run_plan()` enforces dependencies, concurrency, and blocked dependents.
+- `synthesize_results()` checks result identity/order before producing the final summary.
 
 ## Terms and failure handling
 

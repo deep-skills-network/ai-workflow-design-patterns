@@ -17,18 +17,11 @@ uv run --no-sync python demos/00_baseline.py --offline
 
 ## Flow
 
-```mermaid
-flowchart LR
-    Q[Fixed question] --> M[One model request]
-    M --> T[Typed report shape]
-    T --> O[Display report]
-    O -. separate exercise .-> I[Compare with synthetic source]
-```
+![00 baseline workflow diagram with code symbols and color legend](assets/00-baseline.svg)
 
-- The app makes one model request, validates only the report shape, and displays it.
-- The synthetic evidence comparison happens afterward, so it cannot prevent an unsupported claim from reaching the output.
+- The question reaches one request; the typed `BaselineReport` is the only blocking output gate.
+- Evidence inspection runs after display, so it cannot reject an unsupported claim before publication.
 
-- The comparison happens after display; it cannot block publication. This is the deliberate missing output gate.
 - Online mode is genuine inference, but its typed output is not verified research.
 
 ## Main components
