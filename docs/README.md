@@ -4,13 +4,13 @@ This folder contains the explanations that accompany the runnable lessons. If yo
 
 ## Recommended self-paced path
 
-1. **Orient yourself:** Read the root [README](../README.md), especially the learning objectives, setup, execution modes, and course roadmap. Stay in `--offline` mode for the core course.
-2. **Get the mental model:** Read the [theory quick reference](theory-quick-reference.md). It introduces the patterns and the distinction between model proposals and application-owned control.
+1. **Orient and set up:** Read the root [README](../README.md), complete setup, and use `--offline` for the core course.
+2. **Get the mental model:** Skim the [theory quick reference](theory-quick-reference.md) for pattern names and the distinction between model proposals and application-owned control. Return to it as needed.
 3. **Study each lesson:** Follow the [self-paced study guide](self-paced-study-guide.md) in order. For every lesson, predict, run, trace, verify, and explain.
 4. **Walk the code:** Open the matching lesson in [Code walkthroughs](code-walkthrough/README.md) as you reach it. The walkthroughs explain the implementation, gates, failure behavior, and how each example builds on the previous one.
 5. **Trace the complete app:** Use the study guide's final workflow lesson and the [full application walkthrough](code-walkthrough/full-application.md).
 6. **Review boundaries:** Use [Configuration and shared code](code-walkthrough/configuration-and-shared-code.md) for shared contracts and flags. Read [Code organization](code-organization.md) when you need the folder map, dependency direction, or guidance for extending the project.
-7. **Refresh or extend:** Return to the theory reference for a quick review; use the study guide's capstone to check your understanding.
+7. **Finish and extend:** Complete the study guide capstone. The external-tools reading is an optional extension after the eight core commands; return to the theory reference for review.
 
 ```text
 Root README → Theory quick reference → Self-paced study guide

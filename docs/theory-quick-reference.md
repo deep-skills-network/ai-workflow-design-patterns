@@ -60,13 +60,24 @@ Use routing when request categories need genuinely different instructions, tools
 - Failure distinction: an invalid route is a routing failure; a valid handler timing out is a handler failure.
 - Security: classification never grants authority. An unknown route must never dispatch.
 
-### 3. Parallelization — independent work
+### 3. Parallelization: independent work
 
-```text
-                 -> Worker A -\
-Input -> Split  -> Worker B ---> Aggregate -> Verify
-                 -> Worker C -/
+```mermaid
+flowchart LR
+    Input[Input] --> Split[Split into independent tasks]
+    Split --> A[Worker A]
+    Split --> B[Worker B]
+    Split --> C[Worker C]
+    A --> Aggregate[Aggregate results]
+    B --> Aggregate
+    C --> Aggregate
+    Aggregate --> Verify[Verify and reconcile]
 ```
+
+- The application splits the request into independent tasks.
+- Each worker handles one task; workers can run concurrently.
+- Aggregation preserves successful results and records failures.
+- Verification checks the combined result and keeps disagreements visible.
 
 Use parallelization when work is independent. **Sectioning** assigns different work, such as security, correctness, and performance review. **Voting** repeats the same judgment and preserves disagreement. Agreement is not proof.
 

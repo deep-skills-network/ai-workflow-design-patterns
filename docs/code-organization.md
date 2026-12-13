@@ -20,52 +20,42 @@ Separate code by responsibility and rate of change:
 This gives each concern one primary home. A router does not make HTTP requests, an HTTP adapter does not decide whether a research brief is acceptable, and a model-proposed route does not authorize a handler.
 
 ```mermaid
-flowchart TB
-    Learner["Learner / CLI"] --> Demos["demos/<br/>small executable lessons"]
-    Learner --> App["deep_research/main.py<br/>application entry point"]
-
-    Demos --> Common["common/<br/>contracts and operational policy"]
-    Demos --> UseCase["deep_research/<br/>workflow and domain decisions"]
-    App --> UseCase
-    App --> Common
-
-    UseCase --> Common
-    UseCase --> Tools["tools/<br/>constrained external adapters"]
-    UseCase --> Fixtures["fixtures/<br/>synthetic offline inputs"]
-    Tools --> PublicAPIs["Allowlisted public APIs/docs"]
-
-    Tests["tests/<br/>behavior and containment"] -. verify .-> Common
-    Tests -. verify .-> UseCase
-    Tests -. verify .-> Tools
-    Tests -. run .-> Demos
-
-    classDef entry fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef boundary fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    classDef support fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    class Demos,App entry
-    class UseCase,Common core
-    class Tools,PublicAPIs boundary
-    class Fixtures,Tests support
+flowchart TD
+    Learner[Learner] --> Demos[demos: individual pattern lessons]
+    Learner --> App[deep_research main: complete application]
+    Demos --> Common[common: shared contracts and runtime controls]
+    App --> Workflow[deep_research: workflow and research decisions]
+    Workflow --> Common
+    Workflow --> Tools[tools: constrained public-source adapters]
+    Workflow --> Fixtures[fixtures: synthetic offline inputs]
+    Tests[tests] -. check .-> Demos
+    Tests -. check .-> Workflow
+    Tests -. check .-> Tools
 ```
 
-The solid arrows show runtime dependencies; dotted arrows show test dependencies. The preferred direction is inward toward contracts and application policy. `common` must not import the use-case package, and domain modules should not import tests or demo scripts.
+- Start with `demos/` to study one pattern, or `deep_research/main.py` to follow the complete application.
+- The demos and full application share contracts and operational controls from `common/`.
+- The full workflow uses `tools/` for constrained external access and `fixtures/` for deterministic offline inputs.
+- `tests/` checks the behavior of lessons, workflow decisions, and external adapters, including actions that must be blocked.
 
 ## Repository map
 
 ```text
 ai-workflow-design-patterns/
-├── common/          shared contracts, model setup, budgets, logging and CLI helpers
-├── deep_research/   complete research use case and workflow orchestration
-├── demos/           independently runnable lessons, ordered by learning progression
-├── fixtures/        authored synthetic inputs and deterministic failure cases
-├── tests/           offline behavioral, contract, security and recovery checks
-├── tools/           narrow read-only adapters at external trust boundaries
-├── docs/            learner-facing explanations that would clutter the root README
-├── README.md        course entry point and runnable command map
-├── pyproject.toml   package metadata and dependency declarations
-└── uv.lock          reproducible resolved dependency graph
+|-- common/          shared contracts, model setup, budgets, logging and CLI helpers
+|-- deep_research/   complete research use case and workflow orchestration
+|-- demos/           independently runnable pattern lessons
+|-- fixtures/        authored synthetic inputs and deterministic failure cases
+|-- tests/           offline behavior, contract, security and recovery checks
+|-- tools/           narrow read-only adapters at external trust boundaries
+|-- docs/            learner-facing explanations and code walkthroughs
+|-- README.md        course entry point and runnable command map
+|-- pyproject.toml   package metadata and dependency declarations
+`-- uv.lock          reproducible resolved dependency graph
 ```
+
+- The tree shows where each kind of project material lives; each folder has one main responsibility.
+- Runtime outputs and secrets are kept outside the source tree in ignored paths.
 
 Generated databases, logs and reports belong under ignored `.local/`; they are runtime artifacts, not source code. Secrets belong in an ignored `.env`, never in fixtures or committed configuration.
 
@@ -115,6 +105,10 @@ flowchart LR
     Workflow -. coordinates .-> Writer
     Workflow -. coordinates .-> Evaluator
 ```
+
+- The CLI passes the request to the router, then the planner and worker scheduler gather evidence for the writer.
+- The evaluator decides whether to accept, send a revision to the writer, or request targeted research from the planner.
+- The workflow coordinates these stages and applies shared budgets, transitions, and checkpoints.
 
 | File | Owns | Does not own |
 |---|---|---|
@@ -200,6 +194,11 @@ flowchart LR
     Test["Offline test"] -. asserts outcome .-> Reject
     Test -. asserts containment .-> Execute
 ```
+
+- Validate the input contract first; invalid data stops before execution.
+- Python authorizes the operation before a bounded stage runs.
+- A transient failure may retry within limits; a permanent failure or exhausted budget returns a partial, failed, or escalated outcome.
+- On success, persist the result and continue. Tests check both the expected outcome and containment.
 
 ## Adding code without eroding the structure
 

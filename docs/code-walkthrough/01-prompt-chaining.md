@@ -7,13 +7,13 @@
 ## Run it
 
 ```powershell
-uv run --no-sync python demos/01_prompt_chaining.py --openai
+uv run --no-sync python demos/01_prompt_chaining.py --offline
 ```
 
 - `uv run` executes in the managed environment; `--no-sync` skips resolution/install, so first run `uv sync --locked`.
 - `python demos/01_prompt_chaining.py` launches the lesson.
-- `--openai` selects paid hosted inference for each stage. The inputs are fixture documents, not live web research.
-- Use `--offline` for deterministic scripted outputs. Modes are exclusive; no mode flag defaults to offline.
+- `--offline` is the recommended first run and uses deterministic scripted stage outputs.
+- Optional later comparison: add `--openai` to select paid hosted inference for each stage. Inputs remain fixture documents, not live web research. Modes are exclusive; omission defaults to offline.
 
 ## Flow
 
@@ -29,6 +29,9 @@ flowchart LR
     V -->|valid| W[Write report]
     V -->|invalid| Z[Stop]
 ```
+
+- Each stage receives output only after the previous schema or policy gate passes.
+- A failed gate stops the chain before the dependent analysis or writing stage.
 
 Missing fields stop at the schema gate; counters show downstream calls were prevented. A synthetic instruction-like example exercises policy rejection. Successful intermediate output can be retained if a later stage fails.
 

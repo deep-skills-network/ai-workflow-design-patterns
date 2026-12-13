@@ -41,6 +41,9 @@ flowchart LR
     E -->|failure / no progress / cap| H[Escalate]
 ```
 
+- Protected checks evaluate each candidate before acceptance.
+- Actionable feedback may trigger a bounded revision; failure, no progress, or reaching the cap leads to escalation.
+
 ## Terms and gates
 
 - **Acceptance criteria:** mandatory properties required before accept.

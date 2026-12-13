@@ -30,6 +30,9 @@ flowchart TB
     R --> V[Reconcile disagreement]
 ```
 
+- The known task set is split among independent specialist workers.
+- Bounded gathering preserves both successful results and worker failures; reconciliation checks disagreements before verification.
+
 | Component/function | Purpose | Learner focus |
 |---|---|---|
 | Worker/result contracts | Describe task identity and status | Use a common output boundary |

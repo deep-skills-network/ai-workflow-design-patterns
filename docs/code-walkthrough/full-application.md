@@ -44,6 +44,9 @@ flowchart TD
     O -. governs .-> W
 ```
 
+- The CLI starts and renders the run; the workflow coordinates routing, planning, workers, evidence, writing, and evaluation.
+- The evaluator sends presentation fixes to the writer and evidence gaps to targeted planning; shared runtime limits govern execution and stopping.
+
 ## Source file map
 
 | File / main symbol | Purpose | Boundary to study |

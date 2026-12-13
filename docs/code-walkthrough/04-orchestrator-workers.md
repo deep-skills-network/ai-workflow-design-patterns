@@ -39,6 +39,9 @@ flowchart LR
     R --> Y[Synthesize]
 ```
 
+- The planner proposes a task graph, but Python validates it before any task is dispatched.
+- Valid plans schedule approved ready tasks; invalid plans stop with zero dispatch, and only checked results reach synthesis.
+
 ## Terms and failure handling
 
 - **Orchestrator:** coordinates and decomposes work.

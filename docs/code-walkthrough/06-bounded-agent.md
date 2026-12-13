@@ -7,14 +7,14 @@
 ## Run it
 
 ```powershell
-uv run --no-sync python demos/06_autonomous_agent.py --openai
+uv run --no-sync python demos/06_autonomous_agent.py --offline
 ```
 
 - `uv run` executes in the project environment; `--no-sync` skips dependency resolution/install for this command.
 - `python demos/06_autonomous_agent.py` launches the agent lesson.
-- `--openai` selects paid hosted inference; the model chooses among fixture tools, not external research sources.
-- `--offline` uses scripted choices and a simulated cap example. Omitting a mode defaults offline.
-- `--local` is a deprecated shared alias for paid `--openai`; it is not local inference.
+- `--offline` is the recommended first run. It uses scripted choices and a simulated cap example.
+- Optional later comparison: add `--openai` for paid hosted inference; the model chooses among fixture tools, not external research sources. Omitting a mode defaults to offline.
+- `--local` is a legacy shared alias for paid `--openai`; it is not local inference.
 
 ## Observe–decide–act flow
 
@@ -28,6 +28,9 @@ flowchart LR
     O --> M
     M --> F[Final answer or bounded stop]
 ```
+
+- The model proposes a next action from observations, while Python validates arguments and authorizes only registered read-only tools.
+- Each observation returns to the decision step until the model finishes or a code-owned bound produces a partial handoff.
 
 ## Components
 

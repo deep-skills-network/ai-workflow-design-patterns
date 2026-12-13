@@ -1,6 +1,6 @@
 # Self-paced study guide
 
-This is the course plan: it tells you what to do lesson by lesson. Start at the root [README](../README.md) for setup and the command overview, then use the [docs learning hub](README.md) to understand how this guide, the code walkthroughs, and the code organization reference fit together. For each demo below, read its matching [code walkthrough](code-walkthrough/README.md) entry as you trace the implementation; the organization guide is optional until you need to navigate or modify modules.
+This is the course plan: it tells you what to do lesson by lesson. Start at the root [README](../README.md) and complete setup, skim the [theory quick reference](theory-quick-reference.md), then use this guide in order. Open the matching [code walkthrough](code-walkthrough/README.md) as you trace each implementation. The [docs learning hub](README.md) maps all supporting material; the organization guide is optional until you need to navigate or modify modules.
 
 This guide turns the repository into a course you can complete without an instructor or the companion presentation. It tells you what to read, what to run, what to look for in the output, and what you should be able to explain before moving on.
 
@@ -20,7 +20,7 @@ Use the same five-step loop for every pattern:
 4. **Verify:** open the corresponding tests and find the containment assertion—what must *not* run after failure.
 5. **Explain:** answer the checkpoint in your own words. If you cannot, rerun the demo with a small safe modification.
 
-Stay in offline mode for the core course. It is deterministic, free, and makes architectural cause and effect easier to see. Paid inference adds nondeterminism and provider failure modes; it should be a later comparison, not the first learning path.
+Stay in offline mode for the core course. It is deterministic, free, and makes architectural cause and effect easier to see. Paid inference adds nondeterminism and provider failure modes; it should be a later comparison, not the first learning path. For experiments, use a disposable branch or copy. Before undoing anything, inspect `git status` and `git diff`, then revert only the files you changed for the exercise; preserve unrelated work.
 
 ## Mental model: proposal versus control
 
@@ -176,9 +176,9 @@ valid but irrelevant evidence -> plan targeted research -> rewrite -> reevaluate
 
 Checkpoint: Which counters change in each path, and why must they remain separate under one overall deadline?
 
-## Lesson 9 — External tools and trust boundaries
+## Optional extension: External tools and trust boundaries
 
-Read `tools/web_research.py`, `tools/github_research.py`, `tools/papers_research.py`, and `tests/test_tools.py`. These are constrained adapters, not a general browsing framework. Notice HTTPS/host policy, validated repository identifiers, bounded query/results, disabled redirects and injected HTTP clients for testing.
+This is an optional reading extension after the eight core commands; no extra live run is required. Read `tools/web_research.py`, `tools/github_research.py`, `tools/papers_research.py`, and `tests/test_tools.py`. These are constrained adapters, not a general browsing framework. Notice HTTPS/host policy, validated repository identifiers, bounded query/results, disabled redirects and injected HTTP clients for testing.
 
 Checkpoint: Why is a Crossref title and DOI useful for discovery but insufficient support for a claim about experimental results?
 

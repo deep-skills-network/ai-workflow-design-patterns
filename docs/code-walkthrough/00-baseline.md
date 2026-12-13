@@ -7,13 +7,13 @@
 ## Run it
 
 ```powershell
-uv run --no-sync python demos/00_baseline.py --openai
+uv run --no-sync python demos/00_baseline.py --offline
 ```
 
 - `uv run` executes in the project environment; `--no-sync` skips dependency installation/resolution for this invocation, so run `uv sync --locked` during setup first.
 - `python demos/00_baseline.py` launches this script.
-- `--openai` explicitly selects genuine hosted inference, may incur API charges, and requires `OPENAI_API_KEY`. No external research source is queried.
-- Replace it with `--offline` for a deterministic fixture response without API access. Modes are mutually exclusive; omitting both selects offline.
+- `--offline` is the recommended first run: it uses the deterministic fixture and makes no model or external-source call.
+- Optional later comparison: `uv run --no-sync python demos/00_baseline.py --openai` selects paid hosted inference and requires `OPENAI_API_KEY`. It does not query external research sources. Modes are mutually exclusive; omitting both selects offline.
 
 ## Flow
 
@@ -24,6 +24,9 @@ flowchart LR
     T --> O[Display report]
     O -. separate exercise .-> I[Compare with synthetic source]
 ```
+
+- The app makes one model request, validates only the report shape, and displays it.
+- The synthetic evidence comparison happens afterward, so it cannot prevent an unsupported claim from reaching the output.
 
 - The comparison happens after display; it cannot block publication. This is the deliberate missing output gate.
 - Online mode is genuine inference, but its typed output is not verified research.

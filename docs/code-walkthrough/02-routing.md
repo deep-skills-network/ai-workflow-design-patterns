@@ -38,6 +38,9 @@ flowchart LR
     H --> C
 ```
 
+- The router proposes one of the typed routes; Python validates it and looks up only an approved handler.
+- Invalid routes clarify safely, and a valid route does not grant additional permissions.
+
 ## Terms and gates
 
 - **Route:** category selecting an existing handler; not permission.
