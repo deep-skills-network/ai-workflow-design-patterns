@@ -20,6 +20,8 @@ Use the same five-step loop for every pattern:
 4. **Verify:** open the corresponding tests and find the containment assertion—what must *not* run after failure.
 5. **Explain:** answer the checkpoint in your own words. If you cannot, rerun the demo with a small safe modification.
 
+Checkpoints have no separate answer key. To check yourself, compare your answer with the matching [code walkthrough](code-walkthrough/README.md) and the [theory quick reference](theory-quick-reference.md), and confirm it against the behaviour the tests assert. Write your answers down (for example in a notes file on your experiment branch) so you can reuse them in the capstone. You are ready for the next lesson when you can answer the checkpoint and the lesson's tests still pass.
+
 Stay in offline mode for the core course. It is deterministic, free, and makes architectural cause and effect easier to see. Paid inference adds nondeterminism and provider failure modes; it should be a later comparison, not the first learning path. For experiments, use a disposable branch or copy. Before undoing anything, inspect `git status` and `git diff`, then revert only the files you changed for the exercise; preserve unrelated work.
 
 ## Mental model: proposal versus control
@@ -203,14 +205,16 @@ Without reading the answer first, draw the workflow from question to accepted/pa
 - every place partial work can survive failure;
 - every condition that prevents `accepted`.
 
-Then compare your diagram with `docs/code-organization.md` and run:
+Then compare your diagram with the [full application walkthrough](code-walkthrough/full-application.md) and the [code organization guide](code-organization.md), and run:
 
 ```bash
 uv run --no-sync python -m pytest -q
 ```
 
-You have completed the course when you can explain the architectural trade-offs without relying on exact fixture prose and can add one safe route, worker, failure fixture and acceptance check with tests.
+Finally, make the one code change the capstone asks for: add one safe acceptance criterion, as described in the root README's [Capstone exercise](../README.md#capstone-exercise), and check it against the review checklist there.
+
+You have completed the course when you meet the root README's [course completion criteria](../README.md#course-completion-criteria), your capstone change passes with the full test suite, and you can explain the architectural trade-offs without relying on exact fixture prose. Adding a route, a worker or a failure fixture as well is optional practice; the README's [After the core course: extending safely](../README.md#after-the-core-course-extending-safely) section says how.
 
 ## Where to go next
 
-Use the code-organization guide when changing module boundaries. Use `AGENTS.md` as the implementation specification and contributor guardrail, not as the primary learner lesson. For a production system, identify the additional work required for authentication, tenant isolation, distributed durable execution, secret management, controlled egress, monitoring and human operational procedures; this teaching repository does not claim to supply those systems.
+Use the [code-organization guide](code-organization.md) when changing module boundaries or extending the project. For a production system, identify the additional work required for authentication, tenant isolation, distributed durable execution, secret management, controlled egress, monitoring and human operational procedures; this teaching repository does not claim to supply those systems.

@@ -208,6 +208,8 @@ Use this review checklist:
 - **Paid modes:** Set `OPENAI_API_KEY` in the ignored `.env` file. If access to `gpt-6-luna` is denied or unavailable, verify account access; the app does not select a fallback model. Never put keys in source or logs.
 - **Run failures:** Invalid structured output is rejected; routing falls back to clarification and invalid plans dispatch no tasks. Only transient 429/5xx/timeouts may retry within bounded limits. Budget exhaustion returns partial or escalated status.
 - **Lock mismatch (maintainers):** Run `uv lock`, review the lockfile diff, then `uv sync --locked`. Learners should not need to update the lockfile.
+- **Experiment went wrong:** Run `git status` and `git diff` to see what you changed, then restore only those files (`git restore <file>`), or switch back to `main` and start a fresh experiment branch.
+- **Still stuck:** Open an issue on this repository with your operating system, `uv --version`, the exact command and the full output.
 
 ## Technology choices and limitations
 
@@ -232,7 +234,7 @@ This project is available under the [MIT License](LICENSE).
 **Sanjay Negi** brings 23+ years of industry experience and helps experienced software engineers and technology leaders transition into high-value AI roles, including **AI Engineer**, **Forward Deployed Engineer**, and **GenAI Architect**. He has trained more than 1,100 experienced engineers.
 
 <p align="center">
-  <img src="docs/assets/SkillUpWithSanjay.png" alt="#SkillUpWithSanjay logo" width="60">
+  <img src="https://raw.githubusercontent.com/deep-skills-network/course-hub/main/assets/brand/skillupwithsanjay.png" alt="#SkillUpWithSanjay logo" width="60">
 </p>
 
 <p align="center">
