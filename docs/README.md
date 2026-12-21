@@ -44,6 +44,3 @@ The study guide tells you **what to do next**. The walkthrough explains **what t
 
 - [Fixtures guide](../fixtures/README.md): explains the synthetic, offline teaching data.
 - [Root README](../README.md): setup, commands, execution modes, safety boundaries, and course roadmap.
-- [`AGENTS.md`](../AGENTS.md): contributor and implementation specification; it is not part of the learner path.
-
-`implementation-plan.md` is a development progress tracker, not learner material. It is intentionally excluded from the public learner navigation.
