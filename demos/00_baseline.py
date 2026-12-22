@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.cli import add_mode_flags, selected_mode
-from common.model_config import load_model_config, make_agent
+from common.model_config import load_model_config, make_agent, make_model_client, make_sdk_model
 from common.schemas import ExecutionMode
 
 
@@ -132,12 +132,10 @@ async def run_openai() -> BaselineExecution:
     """Make the baseline's single genuine model request with no tools."""
 
     from agents import MaxTurnsExceeded, ModelBehaviorError, Runner, UserError
-    from agents.models.openai_responses import OpenAIResponsesModel
     from openai import (
         APIConnectionError,
         APIStatusError,
         APITimeoutError,
-        AsyncOpenAI,
         AuthenticationError,
         BadRequestError,
         PermissionDeniedError,
@@ -153,19 +151,13 @@ async def run_openai() -> BaselineExecution:
     # Disable transport retries: this lesson promises one visible model request.
     # The client is caller-owned so its connection pool is closed deterministically.
     try:
-        async with AsyncOpenAI(
-            max_retries=0,
-            timeout=operation_timeout,
-        ) as client:
+        async with make_model_client(config, operation_timeout) as client:
             agent = make_agent(
                 name="Single-prompt technology advisor",
                 instructions=INSTRUCTIONS,
                 output_type=BaselineReport,
                 config=config,
-                model=OpenAIResponsesModel(
-                    model=config.model,
-                    openai_client=client,
-                ),
+                model=make_sdk_model(config, client),
             )
             # max_turns=1 and no tools keep this baseline to one model invocation.
             result = await asyncio.wait_for(
